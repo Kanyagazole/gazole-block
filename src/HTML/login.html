@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gazole Block Digital Office</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- <?!= include('CSS/style'); ?> -->
+    <style>
+        body {
+            background-color: #f4f6f9;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="card login-card p-4 border-0">
+        <div class="text-center mb-4">
+            <span class="material-icons text-primary" style="font-size: 4rem;">account_balance</span>
+            <h4 class="mt-2 fw-bold text-dark">Gazole BDO</h4>
+            <p class="text-muted">Digital Office Ecosystem</p>
+        </div>
+
+        <div class="alert alert-warning text-center" role="alert">
+            Access Restricted. <br><small>You are logged in via Google, but your account lacks assigned roles.</small>
+        </div>
+
+        <div class="d-grid mt-4">
+            <!-- In a real GAS app, authentication happens automatically.
+                 This button would either trigger a retry or contact admin. -->
+            <button class="btn btn-primary rounded-pill" onclick="window.top.location.reload()">
+                Check Access Again
+            </button>
+        </div>
+        <div class="text-center mt-3">
+            <small class="text-muted">Contact the System Administrator for access.</small>
+        </div>
+    </div>
+</body>
+</html>

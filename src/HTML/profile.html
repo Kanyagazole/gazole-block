@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0">User Profile</h3>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body p-5">
+                <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff&size=128" alt="Profile" class="rounded-circle mb-3 border border-3 border-light shadow">
+                <h4 class="fw-bold" id="profileName">Loading User...</h4>
+                <p class="text-muted mb-4" id="profileEmail">Fetching data...</p>
+
+                <div class="d-flex justify-content-center gap-2 mb-4">
+                    <span class="badge bg-primary px-3 py-2 rounded-pill fs-6" id="profileRole">Role: Unknown</span>
+                    <span class="badge bg-success px-3 py-2 rounded-pill fs-6">Status: Active</span>
+                </div>
+
+                <p class="small text-muted">Profile information is synced directly with your Google Workspace Account. To change your role, please contact the System Administrator.</p>
+
+                <button class="btn btn-outline-primary rounded-pill mt-3 px-4">Edit Local Preferences</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Inline script for profile to fetch basic info
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+            .withSuccessHandler(email => {
+                if(email) {
+                    document.getElementById('profileEmail').textContent = email;
+                    document.getElementById('profileName').textContent = email.split('@')[0];
+                }
+            })
+            .getUserEmail(); // Need to add this helper to Code.gs
+    }
+</script>

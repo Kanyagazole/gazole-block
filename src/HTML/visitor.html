@@ -1,0 +1,75 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0">Visitor Register</h3>
+    <button class="btn btn-primary d-flex align-items-center rounded-pill" data-bs-toggle="modal" data-bs-target="#addVisitorModal">
+        <span class="material-icons me-1">person_add</span> Log Visitor
+    </button>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle" id="visitorTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Purpose</th>
+                        <th>To Meet</th>
+                        <th>In Time</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="visitorTableBody">
+                    <tr><td colspan="8" class="text-center text-muted py-4">Loading data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Visitor Modal -->
+<div class="modal fade" id="addVisitorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold">Log New Visitor</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="addVisitorForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Visitor Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Number <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" name="Contact" required>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Purpose of Visit <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="Purpose" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Whom to Meet <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="ToMeet" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Status <span class="text-danger">*</span></label>
+                            <select class="form-select" name="Status" required>
+                                <option value="In Premises">In Premises</option>
+                                <option value="Checked Out">Checked Out</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnSaveVisitor">Save Visitor Log</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+/*
+ * Responsive Overrides
+ * Gazole Block Digital Office Ecosystem
+ */
+
+@media (max-width: 767.98px) {
+    /* Hide sidebar by default on mobile, slide it off-canvas */
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    /* When toggled open via JS */
+    .sidebar.show {
+        transform: translateX(0);
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    /* Reset margins for content when sidebar is off-canvas */
+    .header,
+    #app-content,
+    .footer {
+        margin-left: 0;
+    }
+}

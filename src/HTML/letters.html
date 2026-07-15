@@ -1,0 +1,80 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0">Letters & Notices</h3>
+    <button class="btn btn-success d-flex align-items-center rounded-pill" data-bs-toggle="modal" data-bs-target="#addLetterModal">
+        <span class="material-icons me-1">edit_document</span> Draft New
+    </button>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle" id="letterTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ref No. (ID)</th>
+                        <th>Subject</th>
+                        <th>Recipient</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="letterTableBody">
+                    <tr><td colspan="7" class="text-center text-muted py-4">Loading data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Letter Modal -->
+<div class="modal fade" id="addLetterModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold">Draft New Letter / Notice</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="addLetterForm">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Subject <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="Subject" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Recipient <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="Recipient" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" name="Date" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Type <span class="text-danger">*</span></label>
+                            <select class="form-select" name="Type" required>
+                                <option value="Official Letter">Official Letter</option>
+                                <option value="Public Notice">Public Notice</option>
+                                <option value="Internal Memo">Internal Memo</option>
+                                <option value="Show Cause">Show Cause</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Status <span class="text-danger">*</span></label>
+                            <select class="form-select" name="Status" required>
+                                <option value="Draft">Draft</option>
+                                <option value="Dispatched">Dispatched</option>
+                                <option value="Archived">Archived</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnSaveLetter">Save Letter</button>
+            </div>
+        </div>
+    </div>
+</div>

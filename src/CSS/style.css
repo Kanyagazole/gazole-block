@@ -1,0 +1,152 @@
+/*
+ * Global Styles
+ * Gazole Block Digital Office Ecosystem
+ */
+
+:root {
+    --primary-color: #0d6efd;
+    --sidebar-width: 260px;
+    --header-height: 70px;
+    --bg-color: #f4f6f9;
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --border-color: rgba(0,0,0,0.125);
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* App Wrapper & Layout */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Prevents overflow */
+    transition: margin-left var(--transition-speed) ease;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    transition: transform var(--transition-speed) ease;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    color: var(--text-color);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.sidebar .nav-link .material-icons {
+    margin-right: 1rem;
+    font-size: 1.25rem;
+    color: #6c757d;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.sidebar .nav-link:hover .material-icons,
+.sidebar .nav-link.active .material-icons {
+    color: var(--primary-color);
+}
+
+/* Header Styles */
+.header {
+    height: var(--header-height);
+    margin-left: var(--sidebar-width);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    transition: margin-left var(--transition-speed) ease;
+}
+
+/* Content Area */
+#app-content {
+    margin-left: var(--sidebar-width);
+    flex-grow: 1;
+    transition: margin-left var(--transition-speed) ease;
+}
+
+/* Footer */
+.footer {
+    margin-left: var(--sidebar-width);
+    transition: margin-left var(--transition-speed) ease;
+}
+
+/* UI Elements */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    transition: background-color 0.2s;
+}
+
+.btn-icon:hover {
+    background-color: rgba(0,0,0,0.05);
+}
+
+.search-bar {
+    width: 300px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+}
+
+.card {
+    border-radius: 1rem;
+}
+
+/* Loading Screen */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-color);
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+#loading-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
