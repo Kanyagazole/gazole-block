@@ -1,4 +1,3 @@
-<script>
 /**
  * Main Application Logic & SPA Routing
  * Gazole Block Digital Office Ecosystem
@@ -130,12 +129,12 @@ function loadModule(moduleName) {
                     .withSuccessHandler(html => {
                         contentArea.innerHTML = `<div class="module-content">${html}</div>`;
                     })
-                    .fetchTemplate('HTML_404');
+                    .fetchTemplate('HTML/404');
             })
-            .fetchTemplate('HTML_' + moduleName);
+            .fetchTemplate('HTML/' + moduleName);
     } else {
         // Fallback for local development/testing without GAS environment
-        fetch(`HTML_${moduleName}.html`)
+        fetch(`HTML/${moduleName}.html`)
             .then(response => {
                 if (!response.ok) throw new Error('Network response was not ok');
                 return response.text();
@@ -146,7 +145,7 @@ function loadModule(moduleName) {
             })
             .catch(error => {
                 console.error('Error loading module locally:', error);
-                fetch('HTML_404.html')
+                fetch('HTML/404.html')
                     .then(res => res.text())
                     .then(html => {
                         contentArea.innerHTML = `<div class="module-content">${html}</div>`;
@@ -167,4 +166,3 @@ function initModuleScripts(moduleName) {
     if (typeof window[initFuncName] === 'function') {
         window[initFuncName]();
     }
-}</script>

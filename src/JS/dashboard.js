@@ -1,4 +1,3 @@
-<script>
 /**
  * Dashboard Module Logic
  * Gazole Block Digital Office Ecosystem
@@ -78,4 +77,3 @@ function renderDashboardData(jsonString) {
         console.error("Error parsing dashboard data:", error);
         Utils.showToast("Error processing data", "error");
     }
-}</script>

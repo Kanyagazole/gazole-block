@@ -1,56 +1,53 @@
-<script>
 /**
- * Scheme Module Logic
+ * Inspection Module Logic
  * Gazole Block Digital Office Ecosystem
  */
 
-function initSchemeModule() {
-    loadSchemes();
-    setupSchemeForm();
+function initInspectionModule() {
+    loadInspections();
+    setupInspectionForm();
 }
 
-function loadSchemes() {
-    const tableBody = document.getElementById('schemeTableBody');
+function loadInspections() {
+    const tableBody = document.getElementById('inspectionTableBody');
     if (!tableBody) return;
     tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4"><span class="spinner-border spinner-border-sm me-2"></span>Loading data...</td></tr>';
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run
-            .withSuccessHandler(renderSchemes)
+            .withSuccessHandler(renderInspections)
             .withFailureHandler(err => { tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">Error: ${err.message}</td></tr>`; })
-            .apiGetSchemes();
+            .apiGetInspections();
     }
 }
 
-function renderSchemes(jsonString) {
-    const tableBody = document.getElementById('schemeTableBody');
+function renderInspections(jsonString) {
+    const tableBody = document.getElementById('inspectionTableBody');
     try {
         const response = JSON.parse(jsonString);
         if (!response.success) throw new Error(response.error);
 
         const data = response.data;
         if (!data || data.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No schemes found.</td></tr>';
+            tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No inspections scheduled.</td></tr>';
             return;
         }
 
         tableBody.innerHTML = '';
         data.forEach(item => {
-            let statusColor = 'bg-primary';
+            let statusColor = 'bg-info';
             if(item.Status === 'Completed') statusColor = 'bg-success';
-            if(item.Status === 'On Hold') statusColor = 'bg-warning text-dark';
+            if(item.Status === 'Cancelled') statusColor = 'bg-danger';
 
-            // Format dates
-            const start = item.StartDate ? new Date(item.StartDate).toLocaleDateString() : '';
-            const end = item.EndDate ? new Date(item.EndDate).toLocaleDateString() : '';
+            const dateStr = item.Date ? new Date(item.Date).toLocaleDateString() : '';
 
             tableBody.innerHTML += `
                 <tr>
                     <td class="fw-bold text-primary">${Validation.sanitizeInput(item.ID)}</td>
-                    <td>${Validation.sanitizeInput(item.Name)}</td>
-                    <td>₹${Validation.sanitizeInput(item.Budget)}</td>
-                    <td>${start}</td>
-                    <td>${end}</td>
+                    <td>${Validation.sanitizeInput(item.Title)}</td>
+                    <td>${Validation.sanitizeInput(item.Location)}</td>
+                    <td>${dateStr}</td>
+                    <td>${Validation.sanitizeInput(item.Inspector)}</td>
                     <td><span class="badge ${statusColor} rounded-pill">${Validation.sanitizeInput(item.Status)}</span></td>
                     <td class="text-end">
                         <button class="btn btn-sm btn-icon text-primary"><span class="material-icons fs-6">edit</span></button>
@@ -60,13 +57,12 @@ function renderSchemes(jsonString) {
         });
     } catch (e) {
         tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">Error parsing data.</td></tr>`;
-        Utils.showToast("Failed to load schemes.", "error");
     }
 }
 
-function setupSchemeForm() {
-    const btnSave = document.getElementById('btnSaveScheme');
-    const form = document.getElementById('addSchemeForm');
+function setupInspectionForm() {
+    const btnSave = document.getElementById('btnSaveInspection');
+    const form = document.getElementById('addInspectionForm');
 
     if (!btnSave || !form) return;
 
@@ -79,23 +75,22 @@ function setupSchemeForm() {
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
                     .withSuccessHandler(resStr => {
-                        Utils.setButtonLoading(btnSave, false, 'Save Scheme');
+                        Utils.setButtonLoading(btnSave, false, 'Save Inspection');
                         try {
                             const res = JSON.parse(resStr);
                             if (res.success) {
-                                const modalEl = document.getElementById('addSchemeModal');
+                                const modalEl = document.getElementById('addInspectionModal');
                                 const modalInstance = bootstrap.Modal.getInstance(modalEl);
                                 if(modalInstance) modalInstance.hide();
                                 form.reset();
-                                Utils.showToast(`Scheme added successfully (ID: ${res.id})`, 'success');
-                                loadSchemes();
+                                Utils.showToast(`Inspection saved (ID: ${res.id})`, 'success');
+                                loadInspections();
                             } else {
                                 Utils.showToast(res.error, 'error');
                             }
                         } catch(e) {}
                     })
-                    .apiSaveScheme(validation.data);
+                    .apiSaveInspection(validation.data);
             }
         }
     });
-}</script>

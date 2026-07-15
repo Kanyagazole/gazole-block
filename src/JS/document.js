@@ -1,4 +1,3 @@
-<script>
 /**
  * Document Vault Module Logic
  */
@@ -86,4 +85,3 @@ function setupDocForm() {
         }
     });
 }
-</script>

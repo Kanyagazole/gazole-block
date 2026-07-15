@@ -1,4 +1,3 @@
-<script>
 /**
  * Global Utilities
  * Gazole Block Digital Office Ecosystem
@@ -63,4 +62,3 @@ const Utils = {
         }
     }
 };
-</script>

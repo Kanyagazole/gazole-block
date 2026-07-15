@@ -1,4 +1,3 @@
-<script>
 /**
  * Security and Form Validation Module
  * Gazole Block Digital Office Ecosystem
@@ -52,4 +51,3 @@ const Validation = {
         return { isValid, data };
     }
 };
-</script>

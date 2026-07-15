@@ -1,0 +1,17 @@
+{
+  "name": "gazole-digital-office",
+  "version": "1.0.0",
+  "description": "Gazole Block Digital Office Ecosystem - Google Apps Script Web App",
+  "main": "build.js",
+  "scripts": {
+    "build": "node build.js",
+    "deploy": "npm run build && clasp push",
+    "watch": "clasp push --watch"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "@google/clasp": "^2.4.2"
+  }
+}

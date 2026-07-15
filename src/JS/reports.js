@@ -1,4 +1,3 @@
-<script>
 /**
  * Reports Module Logic
  * Gazole Block Digital Office Ecosystem
@@ -16,4 +15,3 @@ function initReportsModule() {
             .apiGetSpreadsheetUrl();
     }
 }
-</script>

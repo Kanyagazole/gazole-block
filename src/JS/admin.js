@@ -1,4 +1,3 @@
-<script>
 /**
  * Admin Panel Logic
  */
@@ -84,4 +83,3 @@ function setupAdminForm() {
         }
     });
 }
-</script>

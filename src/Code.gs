@@ -25,14 +25,14 @@ function doGet(e) {
   const role = getUserRole();
 
   if (!role) {
-    let template = HtmlService.createTemplateFromFile('HTML_login');
+    let template = HtmlService.createTemplateFromFile('HTML/login');
     return template.evaluate()
         .setTitle('Gazole Block Digital Office - Login')
         .addMetaTag('viewport', 'width=device-width, initial-scale=1')
         .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   }
 
-  let template = HtmlService.createTemplateFromFile('HTML_index');
+  let template = HtmlService.createTemplateFromFile('HTML/index');
   template.userRole = role;
 
   return template.evaluate()

@@ -1,4 +1,3 @@
-<style>
 /*
  * Theme & Dark Mode Styles
  * Gazole Block Digital Office Ecosystem
@@ -71,4 +70,3 @@ body.dark-theme .list-group-item {
     color: var(--text-color);
     border-color: var(--border-color);
 }
-</style>

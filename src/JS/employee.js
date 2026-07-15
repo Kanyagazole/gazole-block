@@ -1,4 +1,3 @@
-<script>
 /**
  * Employee Management Module Logic
  * Gazole Block Digital Office Ecosystem
@@ -115,4 +114,3 @@ function setupEmployeeForm() {
         }
     });
 }
-</script>

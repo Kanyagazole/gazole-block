@@ -1,55 +1,49 @@
-<script>
 /**
- * Inspection Module Logic
+ * Vehicle Log Module Logic
  * Gazole Block Digital Office Ecosystem
  */
 
-function initInspectionModule() {
-    loadInspections();
-    setupInspectionForm();
+function initVehicleModule() {
+    loadVehicles();
+    setupVehicleForm();
 }
 
-function loadInspections() {
-    const tableBody = document.getElementById('inspectionTableBody');
+function loadVehicles() {
+    const tableBody = document.getElementById('vehicleTableBody');
     if (!tableBody) return;
     tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4"><span class="spinner-border spinner-border-sm me-2"></span>Loading data...</td></tr>';
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run
-            .withSuccessHandler(renderInspections)
+            .withSuccessHandler(renderVehicles)
             .withFailureHandler(err => { tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">Error: ${err.message}</td></tr>`; })
-            .apiGetInspections();
+            .apiGetVehicles();
     }
 }
 
-function renderInspections(jsonString) {
-    const tableBody = document.getElementById('inspectionTableBody');
+function renderVehicles(jsonString) {
+    const tableBody = document.getElementById('vehicleTableBody');
     try {
         const response = JSON.parse(jsonString);
         if (!response.success) throw new Error(response.error);
 
         const data = response.data;
         if (!data || data.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No inspections scheduled.</td></tr>';
+            tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No vehicle logs found.</td></tr>';
             return;
         }
 
         tableBody.innerHTML = '';
         data.forEach(item => {
-            let statusColor = 'bg-info';
-            if(item.Status === 'Completed') statusColor = 'bg-success';
-            if(item.Status === 'Cancelled') statusColor = 'bg-danger';
-
             const dateStr = item.Date ? new Date(item.Date).toLocaleDateString() : '';
-
             tableBody.innerHTML += `
                 <tr>
                     <td class="fw-bold text-primary">${Validation.sanitizeInput(item.ID)}</td>
-                    <td>${Validation.sanitizeInput(item.Title)}</td>
-                    <td>${Validation.sanitizeInput(item.Location)}</td>
+                    <td><span class="badge bg-secondary">${Validation.sanitizeInput(item.VehicleNo)}</span></td>
+                    <td>${Validation.sanitizeInput(item.Driver)}</td>
                     <td>${dateStr}</td>
-                    <td>${Validation.sanitizeInput(item.Inspector)}</td>
-                    <td><span class="badge ${statusColor} rounded-pill">${Validation.sanitizeInput(item.Status)}</span></td>
+                    <td>${Validation.sanitizeInput(item.Purpose)}</td>
+                    <td>${Validation.sanitizeInput(item.Distance)} km</td>
                     <td class="text-end">
                         <button class="btn btn-sm btn-icon text-primary"><span class="material-icons fs-6">edit</span></button>
                     </td>
@@ -61,9 +55,9 @@ function renderInspections(jsonString) {
     }
 }
 
-function setupInspectionForm() {
-    const btnSave = document.getElementById('btnSaveInspection');
-    const form = document.getElementById('addInspectionForm');
+function setupVehicleForm() {
+    const btnSave = document.getElementById('btnSaveVehicle');
+    const form = document.getElementById('addVehicleForm');
 
     if (!btnSave || !form) return;
 
@@ -76,23 +70,23 @@ function setupInspectionForm() {
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
                     .withSuccessHandler(resStr => {
-                        Utils.setButtonLoading(btnSave, false, 'Save Inspection');
+                        Utils.setButtonLoading(btnSave, false, 'Save Log');
                         try {
                             const res = JSON.parse(resStr);
                             if (res.success) {
-                                const modalEl = document.getElementById('addInspectionModal');
+                                const modalEl = document.getElementById('addVehicleLogModal');
                                 const modalInstance = bootstrap.Modal.getInstance(modalEl);
                                 if(modalInstance) modalInstance.hide();
                                 form.reset();
-                                Utils.showToast(`Inspection saved (ID: ${res.id})`, 'success');
-                                loadInspections();
+                                Utils.showToast(`Log saved successfully (ID: ${res.id})`, 'success');
+                                loadVehicles();
                             } else {
                                 Utils.showToast(res.error, 'error');
                             }
                         } catch(e) {}
                     })
-                    .apiSaveInspection(validation.data);
+                    .apiSaveVehicle(validation.data);
             }
         }
     });
-}</script>
+}

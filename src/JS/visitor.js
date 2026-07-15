@@ -1,4 +1,3 @@
-<script>
 /**
  * Visitor Module Logic
  */
@@ -89,4 +88,3 @@ function setupVisitorForm() {
         }
     });
 }
-</script>

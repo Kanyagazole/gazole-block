@@ -1,58 +1,55 @@
-<script>
 /**
- * Task Module Logic
+ * Scheme Module Logic
  * Gazole Block Digital Office Ecosystem
  */
 
-function initTaskModule() {
-    loadTasks();
-    setupTaskForm();
+function initSchemeModule() {
+    loadSchemes();
+    setupSchemeForm();
 }
 
-function loadTasks() {
-    const tableBody = document.getElementById('taskTableBody');
+function loadSchemes() {
+    const tableBody = document.getElementById('schemeTableBody');
     if (!tableBody) return;
     tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4"><span class="spinner-border spinner-border-sm me-2"></span>Loading data...</td></tr>';
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run
-            .withSuccessHandler(renderTasks)
+            .withSuccessHandler(renderSchemes)
             .withFailureHandler(err => { tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">Error: ${err.message}</td></tr>`; })
-            .apiGetTasks();
+            .apiGetSchemes();
     }
 }
 
-function renderTasks(jsonString) {
-    const tableBody = document.getElementById('taskTableBody');
+function renderSchemes(jsonString) {
+    const tableBody = document.getElementById('schemeTableBody');
     try {
         const response = JSON.parse(jsonString);
         if (!response.success) throw new Error(response.error);
 
         const data = response.data;
         if (!data || data.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No tasks found.</td></tr>';
+            tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No schemes found.</td></tr>';
             return;
         }
 
         tableBody.innerHTML = '';
         data.forEach(item => {
-            let statusColor = 'bg-secondary';
+            let statusColor = 'bg-primary';
             if(item.Status === 'Completed') statusColor = 'bg-success';
-            if(item.Status === 'In Progress') statusColor = 'bg-primary';
+            if(item.Status === 'On Hold') statusColor = 'bg-warning text-dark';
 
-            let priorityColor = 'text-success';
-            if(item.Priority === 'High') priorityColor = 'text-danger fw-bold';
-            if(item.Priority === 'Medium') priorityColor = 'text-warning text-dark';
-
-            const dateStr = item.DueDate ? new Date(item.DueDate).toLocaleDateString() : '';
+            // Format dates
+            const start = item.StartDate ? new Date(item.StartDate).toLocaleDateString() : '';
+            const end = item.EndDate ? new Date(item.EndDate).toLocaleDateString() : '';
 
             tableBody.innerHTML += `
                 <tr>
                     <td class="fw-bold text-primary">${Validation.sanitizeInput(item.ID)}</td>
                     <td>${Validation.sanitizeInput(item.Name)}</td>
-                    <td>${Validation.sanitizeInput(item.Assignee)}</td>
-                    <td>${dateStr}</td>
-                    <td class="${priorityColor}">${Validation.sanitizeInput(item.Priority)}</td>
+                    <td>₹${Validation.sanitizeInput(item.Budget)}</td>
+                    <td>${start}</td>
+                    <td>${end}</td>
                     <td><span class="badge ${statusColor} rounded-pill">${Validation.sanitizeInput(item.Status)}</span></td>
                     <td class="text-end">
                         <button class="btn btn-sm btn-icon text-primary"><span class="material-icons fs-6">edit</span></button>
@@ -62,12 +59,13 @@ function renderTasks(jsonString) {
         });
     } catch (e) {
         tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">Error parsing data.</td></tr>`;
+        Utils.showToast("Failed to load schemes.", "error");
     }
 }
 
-function setupTaskForm() {
-    const btnSave = document.getElementById('btnSaveTask');
-    const form = document.getElementById('addTaskForm');
+function setupSchemeForm() {
+    const btnSave = document.getElementById('btnSaveScheme');
+    const form = document.getElementById('addSchemeForm');
 
     if (!btnSave || !form) return;
 
@@ -80,24 +78,22 @@ function setupTaskForm() {
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
                     .withSuccessHandler(resStr => {
-                        Utils.setButtonLoading(btnSave, false, 'Assign Task');
+                        Utils.setButtonLoading(btnSave, false, 'Save Scheme');
                         try {
                             const res = JSON.parse(resStr);
                             if (res.success) {
-                                const modalEl = document.getElementById('addTaskModal');
+                                const modalEl = document.getElementById('addSchemeModal');
                                 const modalInstance = bootstrap.Modal.getInstance(modalEl);
                                 if(modalInstance) modalInstance.hide();
                                 form.reset();
-                                Utils.showToast(`Task assigned successfully (ID: ${res.id})`, 'success');
-                                loadTasks();
+                                Utils.showToast(`Scheme added successfully (ID: ${res.id})`, 'success');
+                                loadSchemes();
                             } else {
                                 Utils.showToast(res.error, 'error');
                             }
                         } catch(e) {}
                     })
-                    .apiSaveTask(validation.data);
+                    .apiSaveScheme(validation.data);
             }
         }
     });
-}
-</script>
